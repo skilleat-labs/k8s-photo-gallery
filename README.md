@@ -1,0 +1,37 @@
+# 사진첩으로 배우는 쿠버네티스
+
+나의 작은 사진첩을 실행하고 배포하면서 배우는 Kubernetes 입문 실습입니다. Rancher Desktop의 dockerd(moby) 엔진을 사용합니다.
+
+**[35강 가이드 열기](https://skilleat-labs.github.io/k8s-photo-gallery/)** · [Docker Hub 이미지](https://hub.docker.com/r/skilleat/k8s-photo-gallery)
+
+## 시작하기
+
+1강에서는 완성할 사진첩을 보고, 2강에서 Rancher Desktop을 설치한 다음 첫 컨테이너를 실행합니다. 3강은 PID 1·이미지·레지스트리 실습, 7강부터 Kubernetes 환경을 준비합니다.
+
+- [2강: Rancher Desktop 설치와 첫 실행](https://skilleat-labs.github.io/k8s-photo-gallery/section-01/c02/)
+- [사진첩 앱 실행 방법](photo-gallery/README.md)
+- [Kubernetes 실습 매니페스트](photo-gallery/k8s/README.md)
+
+## 구성
+
+- `docs/`: 섹션별 대본·실습 명령·퀴즈. 현재 강사용 촬영 메모도 포함합니다.
+- `photo-gallery/`: 앱 소스·Dockerfile·샘플 이미지·Kubernetes 실습 파일
+- `mkdocs.yml`: 가이드 구성
+- `.github/workflows/pages.yml`: main 변경 시 Pages 자동 게시
+
+녹음·영상·개인 업로드 사진은 포함하지 않습니다. 예제 Secret 값은 강의용 값입니다.
+
+## 가이드 로컬 실행
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m mkdocs serve
+```
+
+```sh
+python -m mkdocs build --strict
+```
+
+가이드 전체 빌드를 확인했습니다. 모든 강의의 실습을 이번 게시에서 재실행한 것은 아닙니다. 2·3강을 실제 화면 중심으로 개편했으며 나머지 강의의 말투와 촬영 리허설 검토는 이어집니다.

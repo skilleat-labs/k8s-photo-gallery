@@ -1,0 +1,68 @@
+site_name: 나의 사진첩으로 배우는 쿠버네티스
+site_description: 35강 대본·실습·퀴즈 촬영 가이드
+theme:
+  name: material
+  language: ko
+  features:
+  - navigation.sections
+  - navigation.top
+  - content.code.copy
+  palette:
+    primary: teal
+    accent: green
+markdown_extensions:
+- admonition
+- pymdownx.details
+- pymdownx.superfences
+- tables
+- toc:
+    permalink: true
+nav:
+- 시작하기: index.md
+- 컨테이너에서 쿠버네티스로:
+  - 01. 나의 사진첩 미리보기와 컨테이너의 필요성: section-01/c01.md
+  - 02. Rancher Desktop 설치하고 첫 컨테이너 실행하기: section-01/c02.md
+  - 03. 컨테이너의 정체와 이미지·레지스트리 이해하기: section-01/c03.md
+  - 04. 컨테이너 실행과 런타임의 역할 확인하기: section-01/c04.md
+  - 05. 포트와 네트워크로 사진첩 연결하기: section-01/c05.md
+  - 06. 수동 복구를 체험하고 쿠버네티스의 역할 이해하기: section-01/c06.md
+- 클러스터 준비와 구조:
+  - 07. 실습용 클러스터 준비하고 첫 연결 확인하기: section-02/c07.md
+  - 08. Pod 실행 요청은 어떤 길을 거칠까?: section-02/c08.md
+  - 09. context·Namespace와 리소스 조회 익히기: section-02/c09.md
+- Pod와 선언형 실행:
+  - 10. Pod의 구조를 이해하고 첫 앱 실행하기: section-03/c10.md
+  - 11. YAML로 원하는 실행 상태 전달하기: section-03/c11.md
+  - 12. Pod 상태·로그·실제 응답 함께 관찰하기: section-03/c12.md
+  - 13. 단독 Pod는 사라지고, 관리되는 Pod는 교체된다: section-03/c13.md
+- Deployment와 앱 교체:
+  - 14. Deployment·ReplicaSet·Pod 연결하고 세 개 실행하기: section-04/c14.md
+  - 15. Pod 교체·컨테이너 재시작·scale 구분하기: section-04/c15.md
+  - 16. RollingUpdate와 Recreate, 사진첩 화면으로 비교하기: section-04/c16.md
+  - 17. 잘못된 배포 되돌리고 관리 단위 정리하기: section-04/c17.md
+- Service와 요청 흐름:
+  - 18. 바뀌는 Pod와 노드 간 통신 이해하기: section-05/c18.md
+  - 19. Service의 대상 선택과 실제 전달 원리: section-05/c19.md
+  - 20. Service 이름으로 앱 찾고 내부에서 요청하기: section-05/c20.md
+  - 21. port·targetPort와 브라우저 접근 구분하기: section-05/c21.md
+  - 22. Pod 교체와 연결 오류에서 Service 점검하기: section-05/c22.md
+- ConfigMap과 Secret:
+  - 23. ConfigMap으로 사진첩 제목·소개·색상 바꾸기: section-06/c23.md
+  - 24. Secret으로 사진 추가 암호 설정하기: section-06/c24.md
+  - 25. 설정 갱신과 참조 오류 직접 확인하기: section-06/c25.md
+- Volume과 PVC:
+  - 26. Pod를 교체하면 올린 사진은 어떻게 될까?: section-07/c26.md
+  - 27. PV·PVC·StorageClass의 관계와 바인딩: section-07/c27.md
+  - 28. PVC로 Pod 교체 후에도 사진 보존하기: section-07/c28.md
+- 나의 사진첩 완성:
+  - 29. 사진첩 요구사항을 리소스와 참조로 설계하기: section-08/c29.md
+  - 30. 설정·Secret·PVC를 Deployment에 연결하기: section-08/c30.md
+  - 31. 사진첩에 접속해 업로드와 조회 검증하기: section-08/c31.md
+  - 32. Pod 교체와 새 디자인 배포 후 사진 유지 확인하기: section-08/c32.md
+  - 33. 정답 없이 다시 배포해보는 사진첩 완주 과제: section-08/c33.md
+- 문제 해결과 마무리:
+  - 34. 이미지·실행·연결·설정·저장 오류 진단하기: section-09/c34.md
+  - 35. 실습 정리와 최종 개념 지도 완성하기: section-09/c35.md
+site_url: https://skilleat-labs.github.io/k8s-photo-gallery/
+repo_url: https://github.com/skilleat-labs/k8s-photo-gallery
+repo_name: skilleat-labs/k8s-photo-gallery

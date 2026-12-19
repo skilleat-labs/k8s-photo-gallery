@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: photo-gallery-storage
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gallery-data
+  namespace: photo-gallery-storage
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gallery-app
+  namespace: photo-gallery-storage
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: photo-gallery
+  template:
+    metadata:
+      labels:
+        app: photo-gallery
+    spec:
+      containers:
+      - name: app
+        image: skilleat/k8s-photo-gallery:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: HOST
+          value: 0.0.0.0
+        - name: STORAGE_MODE
+          value: persistent
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      securityContext:
+        fsGroup: 10001
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: gallery-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gallery-service
+  namespace: photo-gallery-storage
+spec:
+  selector:
+    app: photo-gallery
+  ports:
+  - port: 80
+    targetPort: 8080

@@ -1,0 +1,38 @@
+{
+  "configmap": {
+    "version": "v1",
+    "title": "우리의 여행 사진첩",
+    "upload_password_required": true,
+    "uploaded_count": 0,
+    "photos": []
+  },
+  "secret": {
+    "wrong_password_status": 403,
+    "correct_password_status": 201
+  },
+  "emptyDir": {
+    "before_count": 1,
+    "after_count": 0,
+    "same_images": false
+  },
+  "PVC": {
+    "before_count": 1,
+    "after_count": 1,
+    "same_images": true
+  },
+  "project": {
+    "version": "v1",
+    "title": "우리의 여행 사진첩",
+    "upload_password_required": true,
+    "uploaded_count": 0,
+    "photos": []
+  },
+  "nodes": "v1.34.5+k3s1",
+  "storageclasses": [
+    {
+      "name": "local-path",
+      "binding_mode": "WaitForFirstConsumer",
+      "reclaim_policy": "Delete"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "v1": {
+    "image": "skilleat/k8s-photo-gallery:v1",
+    "anonymous_manifest": true,
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "digest": "sha256:3e0ae99729dba417a2bf32778539314734fca2ce7179afef811e8a327c3eec75"
+  },
+  "v2": {
+    "image": "skilleat/k8s-photo-gallery:v2",
+    "anonymous_manifest": true,
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "digest": "sha256:3eb5a8f2ef42937aabbf2e975ce70dfbb67d0a7ccada48f785148cc4d127b662"
+  }
+}

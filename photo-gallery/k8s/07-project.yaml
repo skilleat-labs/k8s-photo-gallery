@@ -1,0 +1,119 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: photo-gallery-project
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gallery-config
+  namespace: photo-gallery-project
+data:
+  APP_ENV: classroom
+  ACCENT_COLOR: '#b36c42'
+  ALBUM_TITLE: 우리의 여행 사진첩
+  ALBUM_DESCRIPTION: 우리의 여행 사진을 모아두는 공간
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gallery-secret
+  namespace: photo-gallery-project
+type: Opaque
+stringData:
+  UPLOAD_PASSWORD: gallery-classroom
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gallery-data
+  namespace: photo-gallery-project
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gallery-app
+  namespace: photo-gallery-project
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: photo-gallery
+  template:
+    metadata:
+      labels:
+        app: photo-gallery
+    spec:
+      containers:
+      - name: app
+        image: skilleat/k8s-photo-gallery:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: HOST
+          value: 0.0.0.0
+        - name: STORAGE_MODE
+          value: persistent
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: APP_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: gallery-config
+              key: APP_ENV
+        - name: ALBUM_TITLE
+          valueFrom:
+            configMapKeyRef:
+              name: gallery-config
+              key: ALBUM_TITLE
+        - name: ALBUM_DESCRIPTION
+          valueFrom:
+            configMapKeyRef:
+              name: gallery-config
+              key: ALBUM_DESCRIPTION
+        - name: ACCENT_COLOR
+          valueFrom:
+            configMapKeyRef:
+              name: gallery-config
+              key: ACCENT_COLOR
+        - name: UPLOAD_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: gallery-secret
+              key: UPLOAD_PASSWORD
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      securityContext:
+        fsGroup: 10001
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: gallery-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gallery-service
+  namespace: photo-gallery-project
+spec:
+  selector:
+    app: photo-gallery
+  ports:
+  - port: 80
+    targetPort: 8080

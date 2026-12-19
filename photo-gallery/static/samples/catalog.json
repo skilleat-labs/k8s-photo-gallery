@@ -1,0 +1,56 @@
+[
+  {
+    "id": "sample-1",
+    "title": "바람이 머무는 해안",
+    "caption": "Moment No. 01",
+    "url": "/samples/sample-1.jpg",
+    "width": 1000,
+    "height": 720,
+    "sample": true
+  },
+  {
+    "id": "sample-2",
+    "title": "숲길을 걷는 오후",
+    "caption": "Moment No. 02",
+    "url": "/samples/sample-2.jpg",
+    "width": 1000,
+    "height": 720,
+    "sample": true
+  },
+  {
+    "id": "sample-3",
+    "title": "따뜻한 빛의 조각",
+    "caption": "Moment No. 03",
+    "url": "/samples/sample-3.jpg",
+    "width": 1000,
+    "height": 720,
+    "sample": true
+  },
+  {
+    "id": "sample-4",
+    "title": "고요한 아침의 물결",
+    "caption": "Moment No. 04",
+    "url": "/samples/sample-4.jpg",
+    "width": 1000,
+    "height": 720,
+    "sample": true
+  },
+  {
+    "id": "sample-5",
+    "title": "초록 사이로 잠깐",
+    "caption": "Moment No. 05",
+    "url": "/samples/sample-5.jpg",
+    "width": 1000,
+    "height": 720,
+    "sample": true
+  },
+  {
+    "id": "sample-6",
+    "title": "느리게 흐르는 시간",
+    "caption": "Moment No. 06",
+    "url": "/samples/sample-6.jpg",
+    "width": 1000,
+    "height": 720,
+    "sample": true
+  }
+]
