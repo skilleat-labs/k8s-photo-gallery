@@ -42,7 +42,7 @@ Kubernetes context는 kubeconfig에서 클러스터·사용자·기본 Namespace
 | 표현 | 뜻 |
 |---|---|
 | `-d` | Docker run의 detached: 백그라운드 실행 |
-| `--name gallery-first` | 컨테이너 이름을 지정 |
+| `--name web-first` | 컨테이너 이름을 지정 |
 | `-n 이름` | kubectl의 `--namespace 이름` |
 | `-o wide` | kubectl 결과에 IP·NODE 등 추가 열 표시 |
 | `-o yaml` | 현재 리소스를 YAML 형식으로 조회 |
@@ -63,7 +63,7 @@ Kubernetes context는 kubeconfig에서 클러스터·사용자·기본 Namespace
 | `docker start` | 멈춘 기존 컨테이너 다시 실행 |
 | `docker rm -f` | 컨테이너 강제 제거 |
 | `kubectl apply -f 파일` | YAML 파일 읽어 구성 반영 |
-| `docker run -p 127.0.0.1:8081:8080` | 호스트 포트와 컨테이너 포트 게시 |
+| `docker run -p 127.0.0.1:8081:8080` | 호스트 8081과 nginx 80 포트 게시 |
 | `kubectl patch -p '{…}'` | 변경할 JSON 내용을 문자열로 전달 |
 | `python -c '…'` | 문자열로 전달한 Python 코드 실행 |
 | `kubectl logs -c 컨테이너이름` | Pod 안에서 로그를 볼 컨테이너 선택. Python의 -c와 다름 |
@@ -73,7 +73,7 @@ Kubernetes context는 kubeconfig에서 클러스터·사용자·기본 Namespace
 | 표현 | 뜻 |
 |---|---|
 | `skilleat/k8s-photo-gallery:v1` | 계정/저장소:태그 형태의 이미지 주소 |
-| `gallery-first` | Docker 컨테이너 이름. 이미지와는 별도 |
+| `web-first` | Docker 컨테이너 이름. 이미지와는 별도 |
 | `deployment/gallery-app` | gallery-app이라는 Deployment. 슬래시는 종류/이름 구분 |
 | `app=skilleat/k8s-photo-gallery:v2` | set image에서 이름이 app인 컨테이너의 이미지를 변경 |
 | `app=photo-gallery` | `-l` 뒤라면 라벨 조건. 같은 등호 표기라도 역할을 구분 |
@@ -84,17 +84,17 @@ Kubernetes context는 kubeconfig에서 클러스터·사용자·기본 Namespace
 
 | 예시 | 읽는 방법 |
 |---|---|
-| Docker `-p 127.0.0.1:8081:8080` | 내 컴퓨터의 루프백 주소 8081번 → 컨테이너 8080번 |
+| Docker `-p 127.0.0.1:8081:80` | 내 컴퓨터의 루프백 주소 8081번 → nginx 컨테이너 80번 |
 | `port-forward pod/gallery-pod 8083:8080` | 내 컴퓨터 8083번 → 선택한 Pod 8080번 |
 | `port-forward service/gallery-service 8083:80` | 내 컴퓨터 8083번 → Service의 port 80을 기준으로 선택한 Pod의 targetPort에 연결 |
-| `http://gallery-app:8080/api/info` | Docker 네트워크에서 컨테이너 이름으로 8080번 요청 |
+| `http://web-app:80/` | Docker 네트워크에서 컨테이너 이름으로 nginx 80번 요청 |
 | `http://gallery-service/api/info` | 같은 Namespace의 Service DNS 이름으로 HTTP 기본 80번 요청 |
 
 port-forward는 접속을 위한 임시 통로입니다. 실행 중인 터미널을 유지하고 다른 명령은 새 터미널에서 실행합니다. 연결을 끝내려면 Ctrl+C를 누릅니다. 선택된 Pod가 교체되면 다시 연결해야 할 수 있습니다. Service의 여러 Pod로 요청이 분산된다는 증거로 사용하지 않습니다.
 
 ## 셸과 Python은 어디서 실행될까?
 
-`docker exec … python -c '…'` 또는 `kubectl exec … -- python -c '…'`에서 바깥 명령은 내 터미널이 처리하고, Python은 지정한 컨테이너 안에서 실행합니다.
+컨테이너 기초에서는 `docker exec web-first ps`로 내부 프로세스를 확인합니다. docker ps는 컨테이너 목록, 뒤의 ps는 컨테이너 안의 프로세스 목록입니다. 이후 Kubernetes의 `kubectl exec … -- python -c '…'`에서는 Python이 지정한 컨테이너 안에서 실행됩니다.
 
 - `--`: kubectl 옵션과 컨테이너 실행 명령을 나누는 구분자입니다.
 - 작은따옴표: 안의 코드를 셸이 여러 인자로 쪼개거나 변형하지 않도록 묶습니다. Python 코드 일부가 아니라 셸의 인자 표기입니다.
@@ -102,7 +102,7 @@ port-forward는 접속을 위한 임시 통로입니다. 실행 중인 터미널
 - `read()` / `read_bytes()`: 파일 또는 응답 내용을 읽습니다.
 - `decode()`: 바이트를 글자로 바꿉니다.
 - `print()`: 결과를 출력합니다.
-- `/proc/1/cmdline`: Linux 컨테이너 시야에서 PID 1의 시작 명령 정보입니다. exec로 실행한 확인용 Python 자체가 PID 1이라는 뜻은 아닙니다.
+- nginx 내부 ps에서 PID 1은 nginx 주 프로세스입니다. exec로 추가 실행한 ps 자체를 PID 1로 설명하지 않습니다.
 
 `#`으로 시작하는 실습 블록의 줄은 설명용 주석입니다. 명령 실행 줄이 아닙니다. `k8s/01-pod.yaml` 같은 경로는 현재 터미널 폴더 기준이므로 저장소의 `photo-gallery` 폴더로 이동한 뒤 실행합니다. `cd photo-gallery`의 cd는 현재 작업 폴더를 바꾸는 명령입니다.
 
@@ -121,3 +121,18 @@ port-forward는 접속을 위한 임시 통로입니다. 실행 중인 터미널
 ## 공식 참고 자료
 
 [Docker context](https://docs.docker.com/engine/manage-resources/contexts/) · [Docker run](https://docs.docker.com/reference/cli/docker/container/run/) · [kubectl 빠른 참고](https://kubernetes.io/docs/reference/kubectl/quick-reference/) · [kubectl current-context](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_current-context/)
+
+## 이미지 주소를 다시 읽기
+
+3강에서는 `nginx:alpine`을 `docker.io/library/nginx:alpine`으로 풀어 설명합니다. `docker.io`는 레지스트리, `library`는 공식 이미지 경로, `nginx`는 저장소, `alpine`은 태그입니다. `nginx`만 적으면 `latest` 태그가 기본으로 붙습니다. latest는 자동 최신 버전 검색이 아닙니다.
+
+10강의 사진첩은 `docker.io/skilleat/k8s-photo-gallery:v1`입니다. 여기서는 공식 이미지의 library 대신 skilleat 계정 경로가 들어갑니다.
+
+| 5~6강의 wget 표기 | 뜻 |
+|---|---|
+| `wget` | HTTP 요청 도구 |
+| `-T 5` | 네트워크 작업 제한 시간 5초 |
+| `-qO-` | `-q`(진행 메시지 줄이기)와 `-O -`(응답을 표준 출력으로)를 묶은 표기 |
+| 이미지 뒤 `wget …` | 이미지 기본 명령 대신 이 확인 명령 실행 |
+
+이 강의의 nginx:alpine에는 ps와 wget이 있습니다. 다른 이미지에 동일 도구가 항상 포함된다고 가정하지 않습니다.

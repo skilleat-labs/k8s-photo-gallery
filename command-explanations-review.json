@@ -1,6 +1,6 @@
 {
   "lessons_reviewed": 35,
-  "note": "Docker는 기본 명령으로 단순화. context 선택은 2강의 선택 도움말에만 배치. 명령 블록의 뜻과 결과 설명 유지.",
+  "note": "2~6강 nginx:alpine, 주소 체계 C03·PID 1 C04, 사진첩 Kubernetes 실습 C10부터. 실행 블록과 강의 설명 검토. nginx 실제 검증은 checks/nginx-lab-verification.json.",
   "lessons": [
     {
       "lesson": "C01",
@@ -12,23 +12,23 @@
     },
     {
       "lesson": "C03",
-      "commands": 11
+      "commands": 4
     },
     {
       "lesson": "C04",
-      "commands": 7
+      "commands": 9
     },
     {
       "lesson": "C05",
-      "commands": 3
+      "commands": 4
     },
     {
       "lesson": "C06",
-      "commands": 4
+      "commands": 9
     },
     {
       "lesson": "C07",
-      "commands": 4
+      "commands": 2
     },
     {
       "lesson": "C08",

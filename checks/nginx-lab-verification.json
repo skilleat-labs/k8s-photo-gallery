@@ -1,0 +1,18 @@
+{
+  "image": "nginx:alpine",
+  "engine_context": "rancher-desktop",
+  "verification_scope": "현재 Mac의 Rancher Desktop 엔진. 수강생용 명령은 기본 docker 형식. 기존 리소스와 기본 context는 변경하지 않음.",
+  "image_digests": [
+    "nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8"
+  ],
+  "first_pid_view": "PID   USER     TIME  COMMAND\n    1 root      0:00 nginx: master process nginx -g daemon off;\n   31 nginx     0:00 nginx: worker process\n   32 nginx     0:00 nginx: worker process\n   33 root      0:00 ps\n",
+  "second_pid_view": "PID   USER     TIME  COMMAND\n    1 root      0:00 nginx: master process nginx -g daemon off;\n   29 nginx     0:00 nginx: worker process\n   30 nginx     0:00 nginx: worker process\n   31 root      0:00 ps\n",
+  "host_http": "Welcome to nginx! verified through published host port 18081 -> container 80",
+  "container_dns_http": true,
+  "stopped_server_request_exit_code": 1,
+  "second_container_still_running": true,
+  "restart_http_restored": true,
+  "nginx_version": "nginx version: nginx/1.31.11",
+  "status": "passed",
+  "verification_resources_cleaned": true
+}

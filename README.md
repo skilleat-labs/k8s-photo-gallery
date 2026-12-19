@@ -6,7 +6,7 @@
 
 ## 시작하기
 
-1강에서는 완성할 사진첩을 보고, 2강에서 Rancher Desktop을 설치한 다음 첫 컨테이너를 실행합니다. 3강은 PID 1·이미지·레지스트리 실습, 7강부터 Kubernetes 환경을 준비합니다.
+1강은 사진첩 결과 미리보기입니다. 2~6강은 nginx:alpine으로 설치·이미지 주소·PID 1·포트·정지와 복구를 배우고, 7~9강에서 Kubernetes를 준비합니다. 10강부터 사진첩을 Kubernetes에 실제 배포합니다.
 
 - [2강: Rancher Desktop 설치와 첫 실행](https://skilleat-labs.github.io/k8s-photo-gallery/section-01/c02/)
 - [사진첩 앱 실행 방법](photo-gallery/README.md)
@@ -34,4 +34,4 @@ python -m mkdocs serve
 python -m mkdocs build --strict
 ```
 
-가이드 전체 빌드를 확인했습니다. 모든 강의의 실습을 이번 게시에서 재실행한 것은 아닙니다. 2·3강을 실제 화면 중심으로 개편했으며 나머지 강의의 말투와 촬영 리허설 검토는 이어집니다.
+가이드 전체 빌드를 확인했습니다. 모든 강의의 실습을 이번 게시에서 재실행한 것은 아닙니다. 2~6강을 nginx로 개편했으며 나머지 강의의 말투와 촬영 리허설 검토는 이어집니다.
