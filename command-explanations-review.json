@@ -1,0 +1,182 @@
+{
+  "lessons_reviewed": 35,
+  "command_occurrences": 169,
+  "note": "중복 명령 및 퀴즈 명령 포함. 명령을 재실행했다는 의미가 아니라 모든 실행 블록과 설명의 대응을 검사함.",
+  "lessons": [
+    {
+      "lesson": "C01",
+      "commands": 0,
+      "explained": 0
+    },
+    {
+      "lesson": "C02",
+      "commands": 6,
+      "explained": 6
+    },
+    {
+      "lesson": "C03",
+      "commands": 11,
+      "explained": 11
+    },
+    {
+      "lesson": "C04",
+      "commands": 7,
+      "explained": 7
+    },
+    {
+      "lesson": "C05",
+      "commands": 3,
+      "explained": 3
+    },
+    {
+      "lesson": "C06",
+      "commands": 4,
+      "explained": 4
+    },
+    {
+      "lesson": "C07",
+      "commands": 5,
+      "explained": 5
+    },
+    {
+      "lesson": "C08",
+      "commands": 0,
+      "explained": 0
+    },
+    {
+      "lesson": "C09",
+      "commands": 8,
+      "explained": 8
+    },
+    {
+      "lesson": "C10",
+      "commands": 4,
+      "explained": 4
+    },
+    {
+      "lesson": "C11",
+      "commands": 2,
+      "explained": 2
+    },
+    {
+      "lesson": "C12",
+      "commands": 4,
+      "explained": 4
+    },
+    {
+      "lesson": "C13",
+      "commands": 2,
+      "explained": 2
+    },
+    {
+      "lesson": "C14",
+      "commands": 5,
+      "explained": 5
+    },
+    {
+      "lesson": "C15",
+      "commands": 9,
+      "explained": 9
+    },
+    {
+      "lesson": "C16",
+      "commands": 6,
+      "explained": 6
+    },
+    {
+      "lesson": "C17",
+      "commands": 9,
+      "explained": 9
+    },
+    {
+      "lesson": "C18",
+      "commands": 0,
+      "explained": 0
+    },
+    {
+      "lesson": "C19",
+      "commands": 0,
+      "explained": 0
+    },
+    {
+      "lesson": "C20",
+      "commands": 8,
+      "explained": 8
+    },
+    {
+      "lesson": "C21",
+      "commands": 1,
+      "explained": 1
+    },
+    {
+      "lesson": "C22",
+      "commands": 10,
+      "explained": 10
+    },
+    {
+      "lesson": "C23",
+      "commands": 4,
+      "explained": 4
+    },
+    {
+      "lesson": "C24",
+      "commands": 4,
+      "explained": 4
+    },
+    {
+      "lesson": "C25",
+      "commands": 8,
+      "explained": 8
+    },
+    {
+      "lesson": "C26",
+      "commands": 6,
+      "explained": 6
+    },
+    {
+      "lesson": "C27",
+      "commands": 1,
+      "explained": 1
+    },
+    {
+      "lesson": "C28",
+      "commands": 11,
+      "explained": 11
+    },
+    {
+      "lesson": "C29",
+      "commands": 0,
+      "explained": 0
+    },
+    {
+      "lesson": "C30",
+      "commands": 7,
+      "explained": 7
+    },
+    {
+      "lesson": "C31",
+      "commands": 3,
+      "explained": 3
+    },
+    {
+      "lesson": "C32",
+      "commands": 6,
+      "explained": 6
+    },
+    {
+      "lesson": "C33",
+      "commands": 0,
+      "explained": 0
+    },
+    {
+      "lesson": "C34",
+      "commands": 13,
+      "explained": 13
+    },
+    {
+      "lesson": "C35",
+      "commands": 2,
+      "explained": 2
+    }
+  ]
+}
