@@ -7,11 +7,11 @@
 1. [공식 설치 안내](https://docs.rancherdesktop.io/getting-started/installation/)에서 OS·CPU에 맞는 설치 파일을 받습니다. Windows는 WSL 준비 조건도 확인합니다.
 2. Rancher Desktop을 실행하고 Container Engine에서 dockerd(moby)를 선택합니다.
 3. Kubernetes를 활성화하고 다운로드·초기 시작이 완료될 때까지 기다립니다.
-4. 아래 명령으로 context·엔진·노드·기본 저장소를 확인합니다. 기존 Docker Desktop context를 무작정 지우지 않습니다.
+4. 아래에서 Docker 기본 엔진을 한 번 선택하고 엔진·노드·기본 저장소를 확인합니다. 다른 도구를 함께 사용하지 않고 이미 연결됐다면 context 선택은 생략할 수 있습니다.
 
 ```sh
-docker context ls
-docker --context rancher-desktop version
+docker context use rancher-desktop
+docker version
 kubectl --context rancher-desktop get nodes -o wide
 kubectl --context rancher-desktop get storageclass
 ```

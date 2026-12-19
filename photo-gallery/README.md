@@ -61,18 +61,18 @@ python app.py
 - `skilleat/k8s-photo-gallery:v2`: 첫 사진을 크게 강조하는 새 배치.
 - Linux amd64·arm64를 빌드해 같은 태그로 제공합니다. 게시 digest와 검증 상태는 [릴리스 기록](RELEASE.md)을 참고합니다.
 
-Rancher Desktop에서 Container Engine을 **dockerd(moby)**로 선택합니다.
+Rancher Desktop에서 Container Engine을 **dockerd(moby)**로 선택합니다. 이후 Docker 명령은 `docker run`, `docker ps`처럼 입력합니다. 다른 엔진을 쓰던 환경만 `docker context use rancher-desktop`으로 기본 연결을 한 번 맞춥니다.
 
 ```sh
-docker --context rancher-desktop pull skilleat/k8s-photo-gallery:v1
-docker --context rancher-desktop run --rm --name gallery-demo -p 127.0.0.1:8081:8080 skilleat/k8s-photo-gallery:v1
+docker pull skilleat/k8s-photo-gallery:v1
+docker run --rm --name gallery-demo -p 127.0.0.1:8081:8080 skilleat/k8s-photo-gallery:v1
 ```
 
 위 실행은 stateless입니다. 사진을 직접 올리려면 이름 있는 볼륨을 사용합니다.
 
 ```sh
-docker --context rancher-desktop volume create photo-gallery-data
-docker --context rancher-desktop run --rm --name gallery-store -p 127.0.0.1:8081:8080 -e STORAGE_MODE=persistent -v photo-gallery-data:/data skilleat/k8s-photo-gallery:v1
+docker volume create photo-gallery-data
+docker run --rm --name gallery-store -p 127.0.0.1:8081:8080 -e STORAGE_MODE=persistent -v photo-gallery-data:/data skilleat/k8s-photo-gallery:v1
 ```
 
 사진을 올리고 종료한 뒤 같은 볼륨을 붙인 v2로 실행하면 데이터와 디자인을 비교할 수 있습니다. 로컬 Python `.data`와 Docker 볼륨, Kubernetes PVC는 서로 다른 저장소입니다.

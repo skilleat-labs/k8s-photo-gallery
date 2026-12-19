@@ -21,7 +21,7 @@
 
 ## 공통 실습 환경
 
-Rancher Desktop의 **dockerd(moby)** 엔진을 사용합니다. 명령에 `--context rancher-desktop`을 명시합니다. Kubernetes는 7강에서 준비합니다. 자료를 받은 뒤 `photo-gallery` 폴더에서 실습합니다.
+Rancher Desktop의 **dockerd(moby)** 엔진을 사용합니다. Docker는 `docker run`, `docker ps`처럼 사용합니다. 다른 엔진을 쓰던 환경만 2강 도움말에서 기본 연결을 한 번 선택합니다. Kubernetes 명령에는 접속 대상을 명시합니다. Kubernetes는 7강에서 준비합니다. 자료를 받은 뒤 `photo-gallery` 폴더에서 실습합니다.
 
 [사진첩 실습 파일 다운로드](assets/gallery-labs.zip) · [공식 운영체제별 설치 안내](https://docs.rancherdesktop.io/getting-started/installation/)
 

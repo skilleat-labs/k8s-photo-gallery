@@ -13,23 +13,29 @@ Docker와 kubectl은 옵션 위치가 조금 다릅니다. 위 순서는 모든 
 | 부분 | Docker 예시 | kubectl 예시 |
 |---|---|---|
 | 도구 | `docker`: 컨테이너 엔진에 요청 | `kubectl`: Kubernetes API 서버에 요청 |
-| 접속 대상 | `--context rancher-desktop`: 이 Docker 엔진 연결을 사용 | `--context rancher-desktop`: 이 Kubernetes context를 사용 |
-| 논리 범위 | Docker context와 컨테이너 이름을 확인 | `-n photo-gallery-pod`: 이 Namespace를 사용 |
+| 접속 대상 | 2강에서 기본 엔진을 준비한 뒤 `docker` 사용 | `--context rancher-desktop`: 이 Kubernetes context를 사용 |
+| 논리 범위 | 컨테이너 이름을 확인 | `-n photo-gallery-pod`: 이 Namespace를 사용 |
 | 동작 | `run`, `ps`, `stop` | `apply`, `get`, `delete` |
 | 대상 | 컨테이너 이름 또는 이미지 | 종류와 이름: `pod/gallery-pod` |
 | 세부 옵션 | `-d`, `--name`, `-p` | `-f`, `-o wide`, `--timeout=120s` |
 
-## context는 “어디로 보낼지”를 고르는 연결 설정
+## Docker는 기본 명령부터 사용
 
-Docker context는 Docker 엔진의 접속 주소와 연결 설정을 저장한 항목입니다. 컨테이너 이름이나 Docker Hub 계정 이름이 아닙니다. Docker Desktop과 Rancher Desktop이 같이 설치되어 있으면 서로 다른 엔진을 가리키는 context들이 있을 수 있습니다.
+강의에서는 `docker version`, `docker run`, `docker ps`처럼 기본 명령을 사용합니다. 2강에서 Rancher Desktop의 dockerd(moby) 엔진을 준비하고 연결을 확인합니다. 처음부터 여러 엔진 연결을 관리하는 방법을 외울 필요는 없습니다.
 
-Kubernetes context는 kubeconfig에서 클러스터·사용자·기본 Namespace를 묶어 선택하는 항목입니다. Docker context와 같은 이름이 있어도 별개의 설정입니다.
+??? info "Docker 연결 대상이 다른 경우에만"
 
-`--context rancher-desktop`은 **이번 명령에서 사용할 context를 명시**합니다. 저장된 기본값을 변경하지 않습니다. Docker의 `context ls`에서 별표는 기본 선택을 표시하고, kubectl의 `config current-context`는 설정 파일의 기본 선택을 보여줍니다. 명령에 쓴 임시 지정값을 출력으로 검증해 주는 기능은 아닙니다.
+    `docker context use rancher-desktop`은 Rancher Desktop 엔진 연결을 기본으로 선택하는 명령입니다. `context`는 연결 설정, `use`는 선택을 뜻합니다. 선택은 이후 명령에도 유지되므로 매번 `--context`를 붙이지 않습니다. 다른 엔진의 컨테이너나 이미지를 옮기는 명령은 아닙니다.
+
+    `docker context ls`는 연결 설정 목록을 보며, 별표는 기본 선택입니다. 이 목록만으로 엔진의 실제 실행을 확인할 수는 없으므로 `docker version`도 확인합니다. `DOCKER_HOST`·`DOCKER_CONTEXT` 환경변수를 따로 설정한 환경은 그 값이 연결 선택에 영향을 줄 수 있어 강사용 점검 대상입니다.
+
+## Kubernetes context는 해당 실습에서 설명
+
+Kubernetes context는 kubeconfig에서 클러스터·사용자·기본 Namespace를 묶어 선택하는 항목입니다. Docker 연결 설정과는 별개입니다. kubectl의 `--context rancher-desktop`은 이번 명령의 접속 대상을 명시하며 저장된 기본값은 바꾸지 않습니다. `kubectl config current-context`는 설정 파일에 저장된 기본 선택을 출력합니다.
 
 **설명하며 말하기**
 
-> context는 이 명령을 어디로 보낼지 정해둔 연결 정보예요. 여러 실행 환경이 있어도 이번에는 Rancher Desktop으로 보내겠다고 직접 적겠습니다. 기본 설정을 바꾸는 것은 아니에요.
+> 이제 쿠버네티스 명령을 보낼 대상을 확인하겠습니다. context는 클러스터와 접속 정보를 묶은 설정이에요. 여기서는 Rancher Desktop을 대상으로 지정할게요.
 
 ## 짧은 옵션과 긴 옵션
 
