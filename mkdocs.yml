@@ -19,6 +19,7 @@ markdown_extensions:
     permalink: true
 nav:
 - 시작하기: index.md
+- Rancher Desktop 설치 가이드: setup/rancher-desktop-install.md
 - 명령어 설명 사전: commands.md
 - 컨테이너에서 쿠버네티스로:
   - 01. 나의 사진첩 미리보기와 컨테이너의 필요성: section-01/c01.md

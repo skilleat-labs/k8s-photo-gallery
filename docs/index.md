@@ -29,6 +29,8 @@ Rancher Desktop의 **dockerd(moby)** 엔진을 사용합니다. Docker는 `docke
 
 ## 운영체제별 설치 보충
 
+[OS별 상세 설치 가이드](setup/rancher-desktop-install.md): Mac·Windows·Linux 설치와 Windows 가상화·WSL 준비, 설치 후 연결 확인을 안내합니다.
+
 Mac은 CPU에 맞는 공식 DMG를 받아 앱을 응용 프로그램 폴더로 옮겨 실행합니다. Windows는 공식 설치 요구사항에 맞춰 가상화와 WSL을 준비한 다음 MSI로 설치합니다. WSL 설치와 재부팅이 필요한 경우 이 단계까지 마치고 2강의 엔진 선택으로 돌아오세요. [Microsoft WSL 설치 안내](https://learn.microsoft.com/windows/wsl/install)를 참고합니다.
 
 현재 촬영 검증 환경은 macOS의 Rancher Desktop 1.25.0입니다. Windows 화면과 버전별 버튼 차이는 촬영 보충이 필요합니다. 공식 지원 운영체제와 요구사항은 위 공식 안내를 기준으로 확인합니다.
