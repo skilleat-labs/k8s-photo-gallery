@@ -124,7 +124,7 @@ port-forward는 접속을 위한 임시 통로입니다. 실행 중인 터미널
 
 ## 이미지 주소를 다시 읽기
 
-3강에서는 `nginx:alpine`을 `docker.io/library/nginx:alpine`으로 풀어 설명합니다. `docker.io`는 레지스트리, `library`는 공식 이미지 경로, `nginx`는 저장소, `alpine`은 태그입니다. `nginx`만 적으면 `latest` 태그가 기본으로 붙습니다. latest는 자동 최신 버전 검색이 아닙니다.
+4강에서는 `nginx:alpine`을 `docker.io/library/nginx:alpine`으로 풀어 설명합니다. `docker.io`는 레지스트리, `library`는 공식 이미지 경로, `nginx`는 저장소, `alpine`은 태그입니다. `nginx`만 적으면 `latest` 태그가 기본으로 붙습니다. latest는 자동 최신 버전 검색이 아닙니다.
 
 10강의 사진첩은 `docker.io/skilleat/k8s-photo-gallery:v1`입니다. 여기서는 공식 이미지의 library 대신 skilleat 계정 경로가 들어갑니다.
 

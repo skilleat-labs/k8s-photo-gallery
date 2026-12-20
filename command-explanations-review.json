@@ -1,6 +1,6 @@
 {
   "lessons_reviewed": 35,
-  "note": "2~6강 nginx:alpine, 주소 체계 C03·PID 1 C04, 사진첩 Kubernetes 실습 C10부터. 실행 블록과 강의 설명 검토. nginx 실제 검증은 checks/nginx-lab-verification.json.",
+  "note": "2강 설치·첫 실행, 3강 컨테이너와 이미지의 개념 및 PID 1·독립 실행, 4강 이미지 주소·레지스트리·태그, 10강부터 사진첩 Kubernetes 실습. 2~4강 OX 3문제 적용. 기존 nginx 실제 검증은 checks/nginx-lab-verification.json.",
   "lessons": [
     {
       "lesson": "C01",
@@ -12,11 +12,11 @@
     },
     {
       "lesson": "C03",
-      "commands": 4
+      "commands": 10
     },
     {
       "lesson": "C04",
-      "commands": 9
+      "commands": 2
     },
     {
       "lesson": "C05",

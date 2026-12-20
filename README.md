@@ -6,7 +6,7 @@
 
 ## 시작하기
 
-1강은 사진첩 결과 미리보기입니다. 2~6강은 nginx:alpine으로 설치·이미지 주소·PID 1·포트·정지와 복구를 배우고, 7~9강에서 Kubernetes를 준비합니다. 10강부터 사진첩을 Kubernetes에 실제 배포합니다.
+1강은 사진첩 결과 미리보기입니다. 2~6강은 nginx:alpine으로 설치·컨테이너와 이미지 개념·이미지 주소·포트·정지와 복구를 배우고, 7~9강에서 Kubernetes를 준비합니다. 10강부터 사진첩을 Kubernetes에 실제 배포합니다.
 
 - [2강: Rancher Desktop 설치와 첫 실행](https://skilleat-labs.github.io/k8s-photo-gallery/section-01/c02/)
 - [사진첩 앱 실행 방법](photo-gallery/README.md)
