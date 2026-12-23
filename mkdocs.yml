@@ -19,6 +19,7 @@ markdown_extensions:
     permalink: true
 nav:
 - 시작하기: index.md
+- 30강 편성 대시보드: overview-30.md
 - Rancher Desktop 설치 가이드: setup/rancher-desktop-install.md
 - 명령어 설명 사전: commands.md
 - 컨테이너에서 쿠버네티스로:

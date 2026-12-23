@@ -2,7 +2,7 @@
 
 나의 작은 사진첩을 실행하고 배포하면서 배우는 Kubernetes 입문 실습입니다. Rancher Desktop의 dockerd(moby) 엔진을 사용합니다.
 
-**[35강 가이드 열기](https://skilleat-labs.github.io/k8s-photo-gallery/)** · [Docker Hub 이미지](https://hub.docker.com/r/skilleat/k8s-photo-gallery)
+**[35강 가이드 열기](https://skilleat-labs.github.io/k8s-photo-gallery/)** · **[30강 편성 대시보드](https://skilleat-labs.github.io/k8s-photo-gallery/assets/course-dashboard-30.html)** · [Docker Hub 이미지](https://hub.docker.com/r/skilleat/k8s-photo-gallery)
 
 ## 시작하기
 
