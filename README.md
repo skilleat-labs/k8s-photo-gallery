@@ -4,6 +4,10 @@
 
 **[35강 가이드 열기](https://skilleat-labs.github.io/k8s-photo-gallery/)** · **[30강 편성 대시보드](https://skilleat-labs.github.io/k8s-photo-gallery/assets/course-dashboard-30.html)** · [Docker Hub 이미지](https://hub.docker.com/r/skilleat/k8s-photo-gallery)
 
+## 강의 기획실
+
+[문제에서 시작하는 기획 캔버스](https://skilleat-labs.github.io/k8s-photo-gallery/assets/course-planning-canvas.html)에서 대상·문제·학습 후 변화를 자유롭게 검토할 수 있습니다. 기존 목차는 참고 자료입니다.
+
 ## 시작하기
 
 1강은 사진첩 결과 미리보기입니다. 2~6강은 nginx:alpine으로 설치·컨테이너와 이미지 개념·이미지 주소·포트·정지와 복구를 배우고, 7~9강에서 Kubernetes를 준비합니다. 10강부터 사진첩을 Kubernetes에 실제 배포합니다.

@@ -19,6 +19,7 @@ markdown_extensions:
     permalink: true
 nav:
 - 시작하기: index.md
+- 강의 기획실: planning-room.md
 - 30강 편성 대시보드: overview-30.md
 - Rancher Desktop 설치 가이드: setup/rancher-desktop-install.md
 - 명령어 설명 사전: commands.md
